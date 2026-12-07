@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.expo/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+android/
+ios/
+dist/
+build/
+coverage/
+*.apk
+*.xml
+
+# AI engine datasets & models (exclude from mobile app build bundle)
+ai-engine/
+../ai-engine/
+models/
+../models/
+backend/
+../backend/
+docs/
+../docs/
+.venv/
+../.venv/

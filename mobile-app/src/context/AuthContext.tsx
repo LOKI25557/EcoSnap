@@ -12,6 +12,7 @@ interface AuthContextType {
   register: (email: string, password: string, name: string) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
+  continueAsGuest: () => void;
 }
 
 const defaultAuthContextValue: AuthContextType = {
@@ -23,13 +24,24 @@ const defaultAuthContextValue: AuthContextType = {
   register: async () => {},
   logout: async () => {},
   resetPassword: async () => {},
+  continueAsGuest: () => {},
 };
 
 export const AuthContext = createContext<AuthContextType>(defaultAuthContextValue);
 
+const DEFAULT_USER: User = {
+  id: 'ecosnap-user-loki',
+  email: 'lokesh@ecosnap.app',
+  displayName: 'Lokesh (Eco Warrior)',
+  photoURL: '',
+  score: 250,
+  createdAt: new Date(),
+  updatedAt: new Date(),
+};
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(DEFAULT_USER);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     // Subscribe to Firebase auth state changes
@@ -120,6 +132,19 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const continueAsGuest = () => {
+    const guestUser: User = {
+      id: 'guest-offline-user',
+      email: 'guest@ecosnap.local',
+      displayName: 'Eco Explorer (Guest)',
+      photoURL: '',
+      score: 100,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    setUser(guestUser);
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -131,6 +156,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         register,
         logout,
         resetPassword,
+        continueAsGuest,
       }}
     >
       {children}

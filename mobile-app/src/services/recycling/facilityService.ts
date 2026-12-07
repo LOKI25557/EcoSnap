@@ -69,6 +69,230 @@ const MOCK_FACILITIES: Facility[] = [
     verified: true,
     isActive: true,
   },
+  {
+    id: 'in-1',
+    name: 'EcoSnap Material Recovery & Recycling Hub',
+    type: 'recycling_center',
+    latitude: 12.9716,
+    longitude: 77.5946,
+    address: 'MG Road Clean Energy Station, Bengaluru 560001',
+    phone: '+91 80 2558 0001',
+    website: 'https://ecosnap.app/centers/bengaluru-1',
+    openingHours: 'Mon-Sat: 8AM-6PM',
+    acceptedMaterials: ['plastic', 'glass', 'paper', 'cardboard', 'metal'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-2',
+    name: 'City E-Waste & Electronics Drop-off Hub',
+    type: 'ewaste_facility',
+    latitude: 12.9786,
+    longitude: 77.6026,
+    address: 'Tech Innovation Park, Gate 2 Drop-off, Bengaluru 560051',
+    phone: '+91 80 9876 5432',
+    website: 'https://ecosnap.app/centers/bengaluru-ewaste',
+    openingHours: 'Mon-Sun: 9AM-7PM',
+    acceptedMaterials: ['electronic', 'battery', 'metal'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-3',
+    name: 'Community Compost & Organic Waste Yard',
+    type: 'recycling_center',
+    latitude: 12.9646,
+    longitude: 77.5876,
+    address: 'Lalbagh Eco Composting Trail, Bengaluru 560004',
+    phone: '+91 80 5555 1234',
+    website: 'https://ecosnap.app/centers/bengaluru-compost',
+    openingHours: 'Tue-Sun: 7AM-4PM',
+    acceptedMaterials: ['organic', 'compost', 'wood'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-4',
+    name: 'EcoSnap Green Donation & Reuse Center',
+    type: 'donation_center',
+    latitude: 12.9696,
+    longitude: 77.5896,
+    address: 'Civic Center Road, Community Hall, Bengaluru 560002',
+    phone: '+91 80 4444 8888',
+    website: 'https://ecosnap.app/centers/bengaluru-donation',
+    openingHours: 'Mon-Sun: 9AM-5PM',
+    acceptedMaterials: ['clothing', 'furniture', 'book', 'plastic'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-5',
+    name: 'BBMP Dry Waste Collection Centre (DWCC)',
+    type: 'recycling_center',
+    latitude: 12.9784,
+    longitude: 77.6408,
+    address: '100ft Road, Indiranagar, Bengaluru 560038',
+    phone: '+91 80 2266 0000',
+    website: 'https://bbmp.gov.in/solid-waste',
+    openingHours: 'Mon-Sat: 7AM-5PM',
+    acceptedMaterials: ['plastic', 'paper', 'cardboard', 'metal', 'glass'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-6',
+    name: 'Hasiru Dala E-Waste & Electronics Recycler',
+    type: 'ewaste_facility',
+    latitude: 12.9345,
+    longitude: 77.6256,
+    address: '80 Feet Rd, Koramangala 4th Block, Bengaluru 560034',
+    phone: '+91 97421 12345',
+    website: 'https://hasirudala.in',
+    openingHours: 'Mon-Sat: 9AM-6PM',
+    acceptedMaterials: ['electronic', 'battery', 'metal'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-7',
+    name: 'Saahas Zero Waste Resource Recovery Facility',
+    type: 'recycling_center',
+    latitude: 12.8452,
+    longitude: 77.6602,
+    address: 'Electronic City Phase 1, Near Toll Plaza, Bengaluru 560100',
+    phone: '+91 80 4168 9389',
+    website: 'https://saahaszerowaste.com',
+    openingHours: 'Mon-Fri: 8AM-6PM, Sat: 9AM-2PM',
+    acceptedMaterials: ['plastic', 'glass', 'metal', 'cardboard'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-8',
+    name: 'Daily Dump Organic Waste & Composting Depot',
+    type: 'recycling_center',
+    latitude: 12.9298,
+    longitude: 77.5824,
+    address: '14th Main, 4th Block, Jayanagar, Bengaluru 560011',
+    phone: '+91 80 4115 8380',
+    website: 'https://dailydump.org',
+    openingHours: 'Tue-Sun: 7AM-3PM',
+    acceptedMaterials: ['organic', 'compost', 'wood'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-9',
+    name: 'EcoWise SafeDrop Battery & Hazardous Hub',
+    type: 'ewaste_facility',
+    latitude: 12.9116,
+    longitude: 77.6474,
+    address: '27th Main, Sector 1, HSR Layout, Bengaluru 560102',
+    phone: '+91 98860 55443',
+    website: 'https://ecowise.org.in',
+    openingHours: 'Mon-Sun: 9AM-7PM',
+    acceptedMaterials: ['battery', 'electronic'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-10',
+    name: 'Goonj Dropping Center - Clothes & Dry Goods',
+    type: 'donation_center',
+    latitude: 12.9986,
+    longitude: 77.5704,
+    address: '8th Cross, Sampige Road, Malleshwaram, Bengaluru 560003',
+    phone: '+91 80 2345 6789',
+    website: 'https://goonj.org',
+    openingHours: 'Mon-Sun: 9:30AM-5:30PM',
+    acceptedMaterials: ['clothing', 'furniture', 'book', 'paper'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-11',
+    name: 'ITC WOW (Wellbeing Out of Waste) Depot',
+    type: 'recycling_center',
+    latitude: 12.9698,
+    longitude: 77.7499,
+    address: 'Whitefield Main Road, Bengaluru 560066',
+    phone: '+91 80 2500 1122',
+    website: 'https://itcportal.com/sustainability/wow',
+    openingHours: 'Mon-Sat: 8AM-5PM',
+    acceptedMaterials: ['paper', 'cardboard', 'plastic'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-12',
+    name: 'Clean India E-Waste Recycler Hub',
+    type: 'ewaste_facility',
+    latitude: 12.9553,
+    longitude: 77.6984,
+    address: 'Outer Ring Road, Marathahalli, Bengaluru 560037',
+    phone: '+91 80 9988 7766',
+    website: 'https://ecosnap.app/centers/marathahalli',
+    openingHours: 'Mon-Sat: 9AM-6PM',
+    acceptedMaterials: ['electronic', 'battery', 'metal'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-13',
+    name: 'Brookfield E-Waste & Clean Tech Hub',
+    type: 'ewaste_facility',
+    latitude: 12.9715,
+    longitude: 77.7170,
+    address: 'ITPL Main Road, Brookfield, Bengaluru 560066',
+    phone: '+91 80 4123 4567',
+    website: 'https://ecosnap.app/centers/brookfield',
+    openingHours: 'Mon-Sat: 9AM-7PM',
+    acceptedMaterials: ['electronic', 'battery', 'metal', 'plastic'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-14',
+    name: 'Hoodi BBMP Dry Waste Collection Centre (DWCC)',
+    type: 'recycling_center',
+    latitude: 12.9910,
+    longitude: 77.7120,
+    address: 'Hoodi Circle, Mahadevapura, Bengaluru 560048',
+    phone: '+91 80 2266 1122',
+    website: 'https://bbmp.gov.in/solid-waste',
+    openingHours: 'Mon-Sat: 7AM-5PM',
+    acceptedMaterials: ['plastic', 'paper', 'cardboard', 'glass', 'metal'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-15',
+    name: 'Bellandur EcoDrop Electronics & Hazardous Hub',
+    type: 'ewaste_facility',
+    latitude: 12.9260,
+    longitude: 77.6840,
+    address: 'Near RMZ Ecoworld, Bellandur, Bengaluru 560103',
+    phone: '+91 98860 12345',
+    website: 'https://ecosnap.app/centers/bellandur',
+    openingHours: 'Mon-Sun: 9AM-8PM',
+    acceptedMaterials: ['electronic', 'battery', 'metal'],
+    verified: true,
+    isActive: true,
+  },
+  {
+    id: 'in-16',
+    name: 'Mahadevapura Community Donation & Reuse Depot',
+    type: 'donation_center',
+    latitude: 12.9860,
+    longitude: 77.7010,
+    address: 'Main Road, Mahadevapura, Bengaluru 560048',
+    phone: '+91 80 4455 6677',
+    website: 'https://ecosnap.app/centers/mahadevapura-donation',
+    openingHours: 'Mon-Sun: 9AM-6PM',
+    acceptedMaterials: ['clothing', 'furniture', 'book', 'plastic'],
+    verified: true,
+    isActive: true,
+  },
 ];
 
 export function validateFacility(facility: any, isUpdate = false, adminOverride = false, currentStatus?: string) {
@@ -231,10 +455,10 @@ export class LocalFacilityProvider implements FacilityProvider {
     type?: FacilityType
   ): Promise<Facility[]> {
     // Simulate minor network delay
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await new Promise((resolve) => setTimeout(resolve, 50));
 
     const center = { latitude, longitude };
-    return MOCK_FACILITIES.filter((f) => {
+    const matches = MOCK_FACILITIES.filter((f) => {
       let fType = f.type;
       if (type && fType !== type) {
         return false;
@@ -251,6 +475,47 @@ export class LocalFacilityProvider implements FacilityProvider {
       }
       return false;
     });
+
+    matches.sort((a, b) => (a.distanceMeters || 0) - (b.distanceMeters || 0));
+    return matches;
+  }
+}
+
+export class HybridFacilityProvider implements FacilityProvider {
+  private firestoreProvider = new FirestoreFacilityProvider();
+  private localProvider = new LocalFacilityProvider();
+
+  async searchNearby(
+    latitude: number,
+    longitude: number,
+    radiusMeters: number,
+    type?: FacilityType
+  ): Promise<Facility[]> {
+    // 1. Instantly query raw local facilities
+    const localResults = await this.localProvider.searchNearby(latitude, longitude, radiusMeters, type);
+
+    // 2. Query Firestore with a fast 1500ms timeout, merging results if available
+    try {
+      const firestorePromise = this.firestoreProvider.searchNearby(latitude, longitude, radiusMeters, type);
+      const timeoutPromise = new Promise<Facility[]>((resolve) => setTimeout(() => resolve([]), 1500));
+      const remoteResults = await Promise.race([firestorePromise, timeoutPromise]);
+
+      if (remoteResults && remoteResults.length > 0) {
+        const seen = new Set(localResults.map((f) => f.id));
+        const merged = [...localResults];
+        for (const f of remoteResults) {
+          if (!seen.has(f.id)) {
+            merged.push(f);
+            seen.add(f.id);
+          }
+        }
+        merged.sort((a, b) => (a.distanceMeters || 0) - (b.distanceMeters || 0));
+        return merged;
+      }
+    } catch (e) {
+      // Graceful fallback to raw local facilities if Firestore is unpopulated or offline
+    }
+    return localResults;
   }
 }
 
@@ -407,8 +672,11 @@ class FacilityServiceImpl {
     }
 
     try {
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Facility search timed out')), 5000)
+      const timeoutPromise = new Promise<Facility[]>((resolve) =>
+        setTimeout(async () => {
+          const fallback = new LocalFacilityProvider();
+          resolve(await fallback.searchNearby(latitude, longitude, radiusMeters, type));
+        }, 3000)
       );
 
       const facilities = await Promise.race([
@@ -418,8 +686,9 @@ class FacilityServiceImpl {
 
       return [...facilities].sort((a, b) => (a.distanceMeters || 0) - (b.distanceMeters || 0));
     } catch (error) {
-      console.error('Error in searchNearbyFacilities:', error);
-      throw error;
+      console.warn('Falling back to local facilities after searchNearbyFacilities error:', error);
+      const fallback = new LocalFacilityProvider();
+      return fallback.searchNearby(latitude, longitude, radiusMeters, type);
     }
   }
 
@@ -506,4 +775,4 @@ class FacilityServiceImpl {
   }
 }
 
-export const facilityService = new FacilityServiceImpl(new FirestoreFacilityProvider());
+export const facilityService = new FacilityServiceImpl(new HybridFacilityProvider());

@@ -17,7 +17,7 @@ describe('inferenceEngine', () => {
     // 8 class probabilities: Battery is highest (0.85), Plastic (0.10), Paper (0.03), others lower
     const mockOutputArray = new Float32Array([0.10, 0.03, 0.01, 0.005, 0.003, 0.001, 0.85, 0.001]);
     const mockModel = {
-      run: jest.fn().mockResolvedValue([mockOutputArray.buffer]),
+      run: jest.fn().mockResolvedValue([mockOutputArray]),
     };
 
     (modelLoader.getModel as jest.Mock).mockResolvedValue(mockModel);
@@ -52,7 +52,7 @@ describe('inferenceEngine', () => {
   it('correctly maps cardboard to Paper waste category', async () => {
     const mockOutputArray = new Float32Array([0.01, 0.01, 0.01, 0.01, 0.95, 0.01, 0.0, 0.0]);
     const mockModel = {
-      run: jest.fn().mockResolvedValue([mockOutputArray.buffer]),
+      run: jest.fn().mockResolvedValue([mockOutputArray]),
     };
 
     (modelLoader.getModel as jest.Mock).mockResolvedValue(mockModel);
@@ -102,7 +102,7 @@ describe('inferenceEngine', () => {
   it('throws InferenceError with INVALID_OUTPUT_TENSOR if output tensor length is not 8', async () => {
     const badLengthOutput = new Float32Array([0.5, 0.5]); // Only 2 outputs instead of 8
     const mockModel = {
-      run: jest.fn().mockResolvedValue([badLengthOutput.buffer]),
+      run: jest.fn().mockResolvedValue([badLengthOutput]),
     };
     (modelLoader.getModel as jest.Mock).mockResolvedValue(mockModel);
     (labelLoader.loadLabels as jest.Mock).mockResolvedValue(undefined);
@@ -116,7 +116,7 @@ describe('inferenceEngine', () => {
   it('throws InferenceError with INVALID_OUTPUT_VALUES if output tensor contains NaN or Infinity', async () => {
     const nonFiniteOutput = new Float32Array([NaN, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]);
     const mockModel = {
-      run: jest.fn().mockResolvedValue([nonFiniteOutput.buffer]),
+      run: jest.fn().mockResolvedValue([nonFiniteOutput]),
     };
     (modelLoader.getModel as jest.Mock).mockResolvedValue(mockModel);
     (labelLoader.loadLabels as jest.Mock).mockResolvedValue(undefined);

@@ -13,7 +13,7 @@ export class InferenceError extends Error {
 function mapLabelToWasteCategory(label: string): WasteCategory {
   if (!label) return WasteCategory.UNKNOWN;
   
-  const normalized = label.toLowerCase().replace(/[\s_]/g, '');
+  const normalized = label.toLowerCase().replace(/[\s_\-]/g, '');
 
   switch (normalized) {
     case 'plastic':
@@ -85,7 +85,7 @@ export const inferenceEngine = {
       const inferenceStartTime = performance.now();
       let outputs;
       try {
-        outputs = await model.run([inputTensor.buffer as ArrayBuffer]);
+        outputs = await model.run([inputTensor]);
       } catch (e) {
         throw new InferenceError('Inference execution failed or timed out', 'INFERENCE_TIMEOUT');
       }
@@ -97,7 +97,10 @@ export const inferenceEngine = {
       }
 
       // 4. Parse Outputs
-      const confidences = new Float32Array(outputs[0] as ArrayBufferLike);
+      const rawOutput = outputs[0];
+      const confidences = rawOutput instanceof Float32Array
+        ? rawOutput
+        : new Float32Array(rawOutput.buffer, rawOutput.byteOffset, rawOutput.byteLength / 4);
       
       if (confidences.length !== 8) {
         throw new InferenceError(

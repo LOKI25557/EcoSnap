@@ -1,6 +1,17 @@
 import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system';
 
+const DEFAULT_LABELS = [
+  'Plastic',
+  'Paper',
+  'Glass',
+  'Metal',
+  'Cardboard',
+  'Organic',
+  'Battery',
+  'E-waste',
+];
+
 class LabelLoader {
   private labels: string[] = [];
   private loadPromise: Promise<void> | null = null;
@@ -42,9 +53,8 @@ class LabelLoader {
           .filter(line => line.length > 0);
           
       } catch (error) {
-        this.loadPromise = null;
-        console.error('Failed to load labels.txt', error);
-        throw new Error('Failed to load model labels');
+        console.warn('Could not load labels.txt, falling back to standard labels:', error);
+        this.labels = [...DEFAULT_LABELS];
       }
     })();
 
@@ -55,8 +65,9 @@ class LabelLoader {
    * Get label by its class index
    */
   getLabel(index: number): string {
-    if (index >= 0 && index < this.labels.length) {
-      return this.labels[index];
+    const list = this.labels.length > 0 ? this.labels : DEFAULT_LABELS;
+    if (index >= 0 && index < list.length) {
+      return list[index];
     }
     return 'Unknown';
   }
@@ -65,7 +76,7 @@ class LabelLoader {
    * Get all loaded labels
    */
   getAllLabels(): string[] {
-    return [...this.labels];
+    return this.labels.length > 0 ? [...this.labels] : [...DEFAULT_LABELS];
   }
 }
 

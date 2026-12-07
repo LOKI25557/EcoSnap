@@ -3,14 +3,14 @@ module.exports = ({ config }) => {
     ...config,
     ios: {
       ...config.ios,
-      bundleIdentifier: "com.pravee.ecosnap",
+      bundleIdentifier: config.ios?.bundleIdentifier || "com.ecosnap.app",
       config: {
         googleMapsApiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY || ""
       }
     },
     android: {
       ...config.android,
-      package: "com.pravee.ecosnap",
+      package: config.android?.package || "com.ecosnap.app",
       config: {
         googleMaps: {
           apiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY || ""

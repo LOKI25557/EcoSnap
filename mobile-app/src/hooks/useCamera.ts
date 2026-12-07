@@ -7,18 +7,22 @@ export const useCamera = () => {
   const [capturedImage, setCapturedImage] = useState<CameraCapturedPicture | null>(null);
   const [isCameraReady, setIsCameraReady] = useState(false);
 
-  const takePicture = async () => {
-    if (cameraRef.current && isCameraReady) {
+  const takePicture = async (): Promise<CameraCapturedPicture | null> => {
+    if (cameraRef.current) {
       try {
         const photo = await cameraRef.current.takePictureAsync({
           quality: 0.8,
           base64: false,
         });
-        setCapturedImage(photo || null);
-        return photo;
+        if (photo) {
+          setCapturedImage(photo);
+          return photo;
+        }
       } catch (error) {
         console.error('Failed to take picture:', error);
       }
+    } else {
+      console.warn('takePicture called but cameraRef.current is null');
     }
     return null;
   };

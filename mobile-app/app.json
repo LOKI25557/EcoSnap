@@ -5,6 +5,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
     "owner": "ecosnap-team",
     "assetBundlePatterns": [
       "**/*"
@@ -18,7 +21,9 @@
         "backgroundColor": "#ffffff"
       },
       "permissions": [
-        "CAMERA"
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
       ]
     },
     "web": {
@@ -26,6 +31,7 @@
     },
     "plugins": [
       "expo-asset",
+      "expo-font",
       [
         "expo-camera",
         {

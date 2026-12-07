@@ -55,7 +55,12 @@ class LocationServiceImpl {
    * Retrieves the current location, using cached if GPS is unavailable or fails.
    */
   async getCurrentLocation(): Promise<NormalizedLocation | null> {
-    const hasPermission = await this.hasLocationPermission();
+    let hasPermission = await this.hasLocationPermission();
+    if (!hasPermission) {
+      const permResult = await this.requestLocationPermission();
+      hasPermission = permResult === 'granted';
+    }
+
     if (!hasPermission) {
       console.warn('Location permission not granted. Returning last known location.');
       return this.lastKnownLocation;

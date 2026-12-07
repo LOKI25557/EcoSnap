@@ -28,6 +28,14 @@ firebase-adminsdk*.json
 /mobile-app/android/app/build/
 /mobile-app/android/build/
 /mobile-app/ios/build/
+/android-native/.gradle/
+/android-native/**/build/
+/android-native/local.properties
+**/*.apk
+**/*.aab
+**/google-services.json
+**/*.keystore
+**/*.jks
 **/Pods/
 
 # EAS
@@ -44,6 +52,8 @@ firebase-adminsdk*.json
 /ai-engine/datasets/prepared/
 /ai-engine/datasets/processed/
 /ai-engine/datasets/splits/
+/ai-engine/datasets/duplicate_audit.csv
+/ai-engine/datasets/duplicate_quarantine/
 
 # Python
 __pycache__/

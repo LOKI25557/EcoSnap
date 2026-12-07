@@ -23,8 +23,7 @@ class ModelLoader {
         // If the file is missing during build, the bundler will warn, 
         // but this allows the app to cleanly resolve it.
         const loadedModel = await loadTensorflowModel(
-          require('../../../assets/models/waste_classifier.tflite'),
-          []
+          require('../../../assets/models/waste_classifier.tflite')
         );
         this.model = loadedModel;
         return loadedModel;

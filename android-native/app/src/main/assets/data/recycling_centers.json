@@ -1,0 +1,114 @@
+[
+  {
+    "id": "1",
+    "name": "Brookfield E-Waste & Clean Tech Hub",
+    "coordinate": {
+      "latitude": 12.9715,
+      "longitude": 77.7170
+    },
+    "address": "ITPL Main Road, Brookfield, Bengaluru 560066",
+    "acceptedMaterials": ["e-waste", "ewaste", "electronic", "battery", "metal", "plastic"],
+    "openingHours": "Mon-Sat: 9AM-7PM",
+    "rating": 4.8,
+    "contactNumber": "+91 80 4123 4567",
+    "website": "https://ecosnap.app/centers/brookfield"
+  },
+  {
+    "id": "2",
+    "name": "Marathahalli Resource Recovery & Plastic Depot",
+    "coordinate": {
+      "latitude": 12.9553,
+      "longitude": 77.6984
+    },
+    "address": "Outer Ring Road, Marathahalli, Bengaluru 560037",
+    "acceptedMaterials": ["plastic", "paper", "cardboard", "glass", "metal"],
+    "openingHours": "Mon-Sat: 8AM-6PM",
+    "rating": 4.7,
+    "contactNumber": "+91 80 9988 7766",
+    "website": "https://ecosnap.app/centers/marathahalli"
+  },
+  {
+    "id": "3",
+    "name": "Hoodi BBMP Dry Waste Collection Centre (DWCC)",
+    "coordinate": {
+      "latitude": 12.9910,
+      "longitude": 77.7120
+    },
+    "address": "Hoodi Circle, Mahadevapura, Bengaluru 560048",
+    "acceptedMaterials": ["plastic", "paper", "cardboard", "glass", "metal"],
+    "openingHours": "Mon-Sat: 7AM-5PM",
+    "rating": 4.5,
+    "contactNumber": "+91 80 2266 1122",
+    "website": "https://bbmp.gov.in/solid-waste"
+  },
+  {
+    "id": "4",
+    "name": "Whitefield ITC WOW Recycling & Drop-off Depot",
+    "coordinate": {
+      "latitude": 12.9698,
+      "longitude": 77.7499
+    },
+    "address": "Whitefield Main Road, Bengaluru 560066",
+    "acceptedMaterials": ["paper", "cardboard", "plastic", "metal", "e-waste", "electronic"],
+    "openingHours": "Mon-Sat: 8AM-5PM",
+    "rating": 4.9,
+    "contactNumber": "+91 80 2500 1122",
+    "website": "https://itcportal.com/sustainability/wow"
+  },
+  {
+    "id": "5",
+    "name": "Bellandur EcoDrop Electronics & Hazardous Hub",
+    "coordinate": {
+      "latitude": 12.9260,
+      "longitude": 77.6840
+    },
+    "address": "Near RMZ Ecoworld, Bellandur, Bengaluru 560103",
+    "acceptedMaterials": ["e-waste", "ewaste", "electronic", "battery", "metal", "plastic"],
+    "openingHours": "Mon-Sun: 9AM-8PM",
+    "rating": 4.6,
+    "contactNumber": "+91 98860 12345",
+    "website": "https://ecosnap.app/centers/bellandur"
+  },
+  {
+    "id": "6",
+    "name": "Indiranagar BBMP Clean Earth DWCC",
+    "coordinate": {
+      "latitude": 12.9784,
+      "longitude": 77.6408
+    },
+    "address": "100ft Road, Indiranagar, Bengaluru 560038",
+    "acceptedMaterials": ["plastic", "paper", "cardboard", "glass", "metal"],
+    "openingHours": "Mon-Sat: 7AM-5PM",
+    "rating": 4.6,
+    "contactNumber": "+91 80 2266 0000",
+    "website": "https://bbmp.gov.in/solid-waste"
+  },
+  {
+    "id": "7",
+    "name": "Koramangala Hasiru Dala Green Recycler",
+    "coordinate": {
+      "latitude": 12.9345,
+      "longitude": 77.6256
+    },
+    "address": "80 Feet Rd, Koramangala 4th Block, Bengaluru 560034",
+    "acceptedMaterials": ["e-waste", "electronic", "battery", "metal", "plastic"],
+    "openingHours": "Mon-Sat: 9AM-6PM",
+    "rating": 4.8,
+    "contactNumber": "+91 97421 12345",
+    "website": "https://hasirudala.in"
+  },
+  {
+    "id": "8",
+    "name": "Jayanagar Daily Dump Organic & Composting Depot",
+    "coordinate": {
+      "latitude": 12.9298,
+      "longitude": 77.5824
+    },
+    "address": "14th Main, 4th Block, Jayanagar, Bengaluru 560011",
+    "acceptedMaterials": ["organic", "compost", "food", "wood"],
+    "openingHours": "Tue-Sun: 7AM-3PM",
+    "rating": 4.7,
+    "contactNumber": "+91 80 4115 8380",
+    "website": "https://dailydump.org"
+  }
+]

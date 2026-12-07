@@ -4,6 +4,7 @@ import { LocationService } from '../../services/location/LocationService';
 import { RecyclingCenterService } from '../../services/recycling/RecyclingCenterService';
 import { CenterSearch, CenterWithDistance } from '../../services/recycling/CenterSearch';
 import { CenterFilter } from '../../services/recycling/CenterFilter';
+import { mapsService } from '../../services/location/mapsService';
 import { CenterList } from './CenterList';
 import Card from '../Card';
 
@@ -35,14 +36,9 @@ export const NearbyRecommendations: React.FC<NearbyRecommendationsProps> = ({ wa
           }
         }
 
-        if (location) {
-          const sorted = CenterSearch.sortByNearest(filteredCenters, location);
-          if (mounted) setCenters(sorted.slice(0, 3)); // Top 3 recommendations
-        } else {
-          // If no location, just show first 3
-          const defaultSorted = filteredCenters.map(c => ({...c, distanceKm: 0}));
-          if (mounted) setCenters(defaultSorted.slice(0, 3));
-        }
+        const userCoord = location || { latitude: 12.9715, longitude: 77.7170 };
+        const sorted = CenterSearch.sortByNearest(filteredCenters, userCoord);
+        if (mounted) setCenters(sorted.slice(0, 3)); // Top 3 recommendations
       } catch (error) {
         console.error('Error loading recommendations', error);
       } finally {
@@ -56,6 +52,10 @@ export const NearbyRecommendations: React.FC<NearbyRecommendationsProps> = ({ wa
       mounted = false;
     };
   }, [wasteCategory]);
+
+  const handleNavigate = (center: CenterWithDistance) => {
+    mapsService.launchNavigation(center.coordinate.latitude, center.coordinate.longitude);
+  };
 
   if (loading) {
     return (
@@ -73,7 +73,7 @@ export const NearbyRecommendations: React.FC<NearbyRecommendationsProps> = ({ wa
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Recommended Drop-offs</Text>
-      <CenterList centers={centers} />
+      <CenterList centers={centers} onNavigate={handleNavigate} />
     </View>
   );
 };

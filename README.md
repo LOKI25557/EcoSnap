@@ -3,47 +3,38 @@
 **Tagline:** Snap. Sort. Sustain.
 
 ## Project Overview
-EcoSnap is an AI-powered smart waste management and recycling assistant that helps users identify waste materials, segregate them correctly, track environmental impact, locate recycling facilities, request waste pickups, and learn sustainable waste management practices.
+EcoSnap is an AI-powered smart waste management and recycling assistant that helps users classify waste items, follow category-specific disposal instructions, track environmental impact and EcoPoints, locate nearby recycling and e-waste facilities, request pickups, and submit community reports.
 
-## Major Features
-- **AI Waste Detection:** On-device TensorFlow Lite classification for rapid waste identification.
-- **Smart Assistant:** Personalized AI recycling guidance, disposal steps, and environmental impact insights.
-- **Sustainability Dashboard:** Track your eco points, goals, achievements, and complete weekly challenges.
-- **Offline-First Architecture:** Core functionality remains fully operational without internet access. Data is stored safely on the device.
-- **Maps & Recycling Centers:** Interactive map functionality to locate nearby recycling .
+## Repository Structure
+- `android-native/` — Primary native Android application (**Kotlin**, **Jetpack Compose**, **Hilt**, **Room**, **DataStore**, **WorkManager**, **CameraX**, **ML Kit**, **LiteRT**, **Maps Compose**, **Firebase SDK**).
+- `ai-engine/` — TensorFlow/Keras waste classification training, preprocessing, evaluation, and TFLite conversion scripts & validation reports.
+- `backend/` — Firebase Firestore & Storage security rules and Cloud Functions.
+- `mobile-app/` — Legacy React Native / Expo TypeScript implementation, preserved intact as a functional reference (`linguist-detectable=false` in `.gitattributes`).
+- `docs/` — Architecture, validation, audit, and native Kotlin migration reports (including [native_kotlin_migration_report.md](docs/native_kotlin_migration_report.md)).
 
-## Architecture & AI Pipeline
-The application leverages an offline-first architecture with React Native and Expo (SDK 51). 
-The AI Pipeline utilizes `react-native-fast-tflite` for loading `mobilenet_v1_1.0_224_quant.tflite` natively on the device, ensuring high-performance image inference .
+## Key Features (Native Android `com.ecosnap.app`)
+- **On-Device AI Waste Classifier:** CameraX preview, Photo Picker (`PickVisualMedia`), and ML Kit barcode scanning integrated with Google LiteRT (`assets/models/waste_classifier.tflite`, `[1,224,224,3]` Float32 RGB `pixel / 255.0f` -> `[1,8]` Softmax across Plastic, Paper, Glass, Metal, Cardboard, Organic, Battery, and E-waste, plus `UNKNOWN` confidence threshold `0.30`).
+- **Offline-First Persistence & Cloud Sync:** Room (`ecosnap_native.db`), Preferences DataStore (`ecosnap_prefs`), WorkManager background push/pull sync (`OfflineSyncWorker`), reminder scheduling (`ReminderNotificationWorker`), and Storage Access Framework JSON/CSV export & backup/restore.
+- **Google Maps & Facilities:** Google Maps Compose with user location, facility category filters, search, facility details & community reviews, distance calculation, and navigation intents.
+- **User Profile, Gamification & Analytics:** EcoPoints, streaks, badges, challenges, achievements, customizable sustainability goals (Profile & Impact screens), profile avatar upload/offline persistence, Firebase Authentication, and Guest mode.
 
-## Privacy & Data Storage
-EcoSnap stores user data strictly on the device to maximize privacy.
-- **What is stored:** Detection history, profile configurations, sustainability statistics, completed achievements, current goals, and points.
-- **Where it is stored:** Data is stored locally via `AsyncStorage` and Expo's `FileSystem`.
-- **Data retention:** Data remains indefinitely until explicitly cleared by the user.
-- **Data leaving the device:** User data never leaves the device automatically. Users may manually trigger backups or JSON exports using the native system sharing sheet.
-- **User Control:** Users can clear all history, and reset statistics directly from the settings page.
+## Privacy & Permissions
+- **Camera:** Used by CameraX for live waste and barcode scanning.
+- **Location:** Used to compute distances to nearby recycling facilities and show current location on the map; degrades gracefully offline with cached facilities.
+- **Notifications:** Used for optional daily, streak, and challenge reminders via WorkManager.
 
-## Permissions
-- **Camera:** Required for scanning waste. If denied, users cannot utilize the core AI scanner.
-- **Location:** Required to calculate distances to recycling centers. If denied, the app falls back to an offline/manual maps mode.
-- **Notifications:** Used for eco-reminders. If denied, push notifications gracefully fail.
-
-## Setup & Development Commands
-1. Clone the repository
-2. Navigate to `/mobile-app`: `cd mobile-app`
-3. Install dependencies: `npm install`
-4. Launch development server: `npm start` or `npx expo start`
-
-## Validation Commands
-- Type-checking: `npm run ts:check`
-
-## Production Status
-- **Validation State:** Static TypeScript validation passes, automated Jest tests pass, and Expo Doctor passes.
-- **Deployment:** Production EAS configuration exists.
-- **Physical Device Validation:** The latest validation pass utilized static code analysis and automated tools in a local environment. Comprehensive physical device testing and end-to-end final production EAS build validation may still be required prior .
+## Native Android Setup & Build Commands
+1. Open or navigate to `android-native/`.
+2. Configure SDK path and API keys in `android-native/local.properties` (see [local.properties.example](android-native/local.properties.example)) or `mobile-app/.env` (both remain gitignored).
+3. Run verification & build tasks from `android-native/`:
+   ```powershell
+   .\gradlew.bat :app:compileDebugKotlin --no-daemon
+   .\gradlew.bat :app:testDebugUnitTest --no-daemon
+   .\gradlew.bat :app:compileDebugAndroidTestKotlin --no-daemon
+   .\gradlew.bat :app:assembleDebug --no-daemon
+   ```
 
 ## Branch Strategy
-- `main` - Production ready code
-- `develop` - Integration branch for all features
-- `feature/*` - Individual feature branches
+- `main` — Stable baseline releases
+- `dev` — Active integration branch (native Kotlin migration + preserved modules)
+- `loki` / feature branches — Development & migration workstreams
